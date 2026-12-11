@@ -30,18 +30,6 @@ class CalculateBMI extends StatelessWidget {
               ),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  "Your Result",
-                  style: TextStyle(
-                    color: CollorApp().titleColor,
-                    fontSize: 40,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-
-              Padding(
                 padding: EdgeInsetsGeometry.symmetric(
                   vertical: 10,
                   horizontal: 20,
@@ -138,7 +126,7 @@ class CalculateBMI extends StatelessWidget {
                   ),
                 ),
               ),
-
+              SizedBox(height: 25),
               Expanded(
                 child: Container(
                   width: double.infinity,
@@ -149,6 +137,19 @@ class CalculateBMI extends StatelessWidget {
                   ),
                   child: Column(
                     children: [
+                      const SizedBox(height: 70),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Text(
+                          "Your Result",
+                          style: TextStyle(
+                            color: CollorApp().titleColor,
+                            fontSize: 40,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                       const SizedBox(height: 70),
                       Text(
                         user.getBmiStatus,
