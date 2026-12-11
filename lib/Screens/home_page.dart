@@ -22,7 +22,6 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: CollorApp().backgroundColor,
       body: SafeArea(
         child: Column(
-          spacing: 20,
           children: [
             Container(
               padding: EdgeInsets.symmetric(vertical: 13),
@@ -49,6 +48,8 @@ class _HomePageState extends State<HomePage> {
                 ],
               ),
             ),
+
+            SizedBox(height: 20),
 
             Expanded(
               child: Padding(
@@ -91,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             ),
-
+            SizedBox(height: 20),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14.0),
@@ -140,12 +141,14 @@ class _HomePageState extends State<HomePage> {
                           },
                         ),
                       ),
-                      SizedBox(height: 46),
+                      SizedBox(height: 35),
                     ],
                   ),
                 ),
               ),
             ),
+            SizedBox(height: 20),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14.0),
               child: Row(
@@ -182,24 +185,27 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
       ),
-      bottomNavigationBar: GestureDetector(
-        onTap: () => Navigator.of(context).pushNamed(
-          Approutes().calcBmi,
-          arguments: DataUser(
-            gendre: isMale,
-            height: numSlider,
-            weight: weight,
-            age: age,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pushNamed(
+            Approutes().calcBmi,
+            arguments: DataUser(
+              gendre: isMale,
+              height: numSlider,
+              weight: weight,
+              age: age,
+            ),
           ),
-        ),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 30),
-          color: CollorApp().buttomColor,
-          child: Text(
-            'Calculate',
-            textAlign: TextAlign.center,
-            style: StyleText().titleButtom,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            color: CollorApp().buttomColor,
+            child: Text(
+              'Calculate',
+              textAlign: TextAlign.center,
+              style: StyleText().titleButtom,
+            ),
           ),
         ),
       ),

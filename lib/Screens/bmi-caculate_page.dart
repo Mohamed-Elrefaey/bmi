@@ -92,16 +92,18 @@ class CalculateBMI extends StatelessWidget {
         ),
       ),
 
-      bottomNavigationBar: GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 30),
-          color: CollorApp().buttomColor,
-          child: Text(
-            'Re - Calculate',
-            textAlign: TextAlign.center,
-            style: StyleText().titleButtom,
+      bottomNavigationBar: SafeArea(
+        child: GestureDetector(
+          onTap: () => Navigator.of(context).pop(),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 30),
+            color: CollorApp().buttomColor,
+            child: Text(
+              'Re - Calculate',
+              textAlign: TextAlign.center,
+              style: StyleText().titleButtom,
+            ),
           ),
         ),
       ),

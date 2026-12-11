@@ -1,7 +1,6 @@
 import 'package:bmi_app/Screens/bmi-caculate_page.dart';
 import 'package:bmi_app/core/Routes/appRoutes.dart';
 import 'package:bmi_app/Screens/home_page.dart';
-import 'package:bmi_app/core/const/const_App.dart';
 import 'package:flutter/material.dart';
 
 void main() {
