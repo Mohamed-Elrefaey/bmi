@@ -226,17 +226,18 @@ class GendreWidget extends StatelessWidget {
         color: color,
       ),
       child: Column(
-        spacing: 19,
         children: [
           SizedBox(height: 25),
           Image.asset(image),
           Text(title, style: StyleText().subtitleStyle),
+          SizedBox(height: 17),
         ],
       ),
     );
   }
 }
 
+// ignore: must_be_immutable
 class ItemWidget extends StatelessWidget {
   new({
     super.key,
