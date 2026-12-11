@@ -189,9 +189,14 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 30, horizontal: 150),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(vertical: 30),
           color: CollorApp().buttomColor,
-          child: Text('Calculate', style: StyleText().titleButtom),
+          child: Text(
+            'Calculate',
+            textAlign: TextAlign.center,
+            style: StyleText().titleButtom,
+          ),
         ),
       ),
     );
