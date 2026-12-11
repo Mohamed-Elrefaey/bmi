@@ -29,9 +29,8 @@ class CalculateBMI extends StatelessWidget {
                 ),
               ),
 
-              // ===== Title =====
               Padding(
-                padding: const EdgeInsets.fromLTRB(25, 30, 25, 20),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Text(
                   "Your Result",
                   style: TextStyle(
@@ -42,7 +41,104 @@ class CalculateBMI extends StatelessWidget {
                 ),
               ),
 
-              // ===== Result Card =====
+              Padding(
+                padding: EdgeInsetsGeometry.symmetric(
+                  vertical: 10,
+                  horizontal: 20,
+                ),
+                child: Text(
+                  "User Data",
+                  style: TextStyle(
+                    color: CollorApp().titleColor,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Gendre   ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "height   ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "weight   ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "age   ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text:
+                            "  ${user.gendre == true ? 'Male' : 'Female'}      ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "${user.height}       ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "${user.weight}        ",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "${user.age}",
+                        style: TextStyle(
+                          color: CollorApp().titleColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
               Expanded(
                 child: Container(
                   width: double.infinity,
