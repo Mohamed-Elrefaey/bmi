@@ -126,17 +126,21 @@ class _HomePageState extends State<HomePage> {
                       ),
                       SizedBox(height: 20),
 
-                      Slider(
-                        value: numSlider,
-                        min: 50,
-                        max: 200,
-                        activeColor: CollorApp().buttomColor,
-                        onChanged: (value) {
-                          setState(() {
-                            numSlider = value;
-                          });
-                        },
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                        child: Slider(
+                          value: numSlider,
+                          min: 50,
+                          max: 200,
+                          activeColor: CollorApp().buttomColor,
+                          onChanged: (value) {
+                            setState(() {
+                              numSlider = value;
+                            });
+                          },
+                        ),
                       ),
+                      SizedBox(height: 46),
                     ],
                   ),
                 ),
