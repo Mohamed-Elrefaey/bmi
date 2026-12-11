@@ -229,6 +229,8 @@ class GendreWidget extends StatelessWidget {
         children: [
           SizedBox(height: 25),
           Image.asset(image),
+          SizedBox(height: 19),
+
           Text(title, style: StyleText().subtitleStyle),
           SizedBox(height: 17),
         ],
