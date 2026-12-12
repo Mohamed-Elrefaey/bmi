@@ -10,39 +10,78 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  bool isswitch = true;
-  double numSlider = 150;
+  bool lightMode = true;
+  double height = 150;
   bool isMale = true;
   int weight = 60;
   int age = 20;
 
+  Color _genderBoxColor(bool selected) {
+    if (lightMode) {
+      return selected
+          ? CollorApp().selectColorDark
+          : CollorApp().unsSlectColorDark;
+    }
+    return selected
+        ? CollorApp().selectColorLight
+        : CollorApp().unsSlectColorLight;
+  }
+
+  Color _genderIconColor(bool selected) {
+    if (lightMode) {
+      return selected ? CollorApp().titleColorDark : CollorApp().hintColorDark;
+    }
+    return selected ? CollorApp().titleColorLight : CollorApp().hintColorLight;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CollorApp().backgroundColor,
+      backgroundColor: lightMode
+          ? CollorApp().backgroundColorDark
+          : CollorApp().backgroundColorLight,
+
       body: SafeArea(
         child: Column(
           children: [
             Container(
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: Offset(0, 5),
+                  ),
+                ],
+                color: lightMode
+                    ? CollorApp().backgroundItemColorDark
+                    : CollorApp().backgroundItemColorLight,
+              ),
               padding: EdgeInsets.symmetric(vertical: 13),
-              color: Color(0xff24263B),
+
               child: Row(
                 children: [
                   SizedBox(width: 25),
                   Switch(
                     activeThumbColor: CollorApp().buttomColor,
                     thumbColor: WidgetStatePropertyAll(CollorApp().buttomColor),
-                    value: isswitch,
+                    value: lightMode,
                     onChanged: (value) {
                       setState(() {
-                        isswitch = value;
+                        lightMode = value;
                       });
                     },
                   ),
                   SizedBox(width: 30),
                   Text(
                     "BMI Calculator",
-                    style: StyleText().titleStyle,
+                    style: TextStyle(
+                      color: lightMode
+                          ? CollorApp().titleColorDark
+                          : CollorApp().titleColorLight,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
@@ -66,9 +105,8 @@ class _HomePageState extends State<HomePage> {
                         child: GendreWidget(
                           image: 'assets/icons/male-icon.png',
                           title: 'Male',
-                          color: isMale
-                              ? CollorApp().selectColor
-                              : CollorApp().unsSlectColor,
+                          color: _genderBoxColor(isMale),
+                          colorImage: _genderIconColor(isMale),
                         ),
                       ),
                     ),
@@ -82,9 +120,8 @@ class _HomePageState extends State<HomePage> {
                         child: GendreWidget(
                           image: 'assets/icons/female-icon.png',
                           title: 'Female',
-                          color: isMale
-                              ? CollorApp().unsSlectColor
-                              : CollorApp().selectColor,
+                          color: _genderBoxColor(!isMale),
+                          colorImage: _genderIconColor(!isMale),
                         ),
                       ),
                     ),
@@ -98,8 +135,17 @@ class _HomePageState extends State<HomePage> {
                 padding: const EdgeInsets.symmetric(horizontal: 14.0),
                 child: Container(
                   decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.1),
+                        blurRadius: 10,
+                        offset: Offset(0, 5),
+                      ),
+                    ],
                     borderRadius: BorderRadius.circular(20),
-                    color: Color(0xff24263B),
+                    color: lightMode
+                        ? CollorApp().backgroundItemColorDark
+                        : CollorApp().backgroundItemColorLight,
                   ),
                   child: Column(
                     children: [
@@ -111,15 +157,23 @@ class _HomePageState extends State<HomePage> {
                         TextSpan(
                           children: [
                             TextSpan(
-                              text: numSlider.round().toString(),
-                              style: StyleText().numStyle,
+                              text: height.round().toString(),
+                              style: TextStyle(
+                                color: lightMode
+                                    ? CollorApp().titleColorDark
+                                    : CollorApp().titleColorLight,
+                                fontSize: 40,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             TextSpan(
                               text: "cm",
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: .w500,
-                                color: Color(0xffFFFFFF),
+                                color: lightMode
+                                    ? CollorApp().hintColorDark
+                                    : CollorApp().hintColorLight,
                               ),
                             ),
                           ],
@@ -130,13 +184,13 @@ class _HomePageState extends State<HomePage> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 24.0),
                         child: Slider(
-                          value: numSlider,
+                          value: height,
                           min: 50,
                           max: 200,
                           activeColor: CollorApp().buttomColor,
                           onChanged: (value) {
                             setState(() {
-                              numSlider = value;
+                              height = value;
                             });
                           },
                         ),
@@ -165,8 +219,20 @@ class _HomePageState extends State<HomePage> {
                       }
                       ;
                     }),
+                    colorBox: lightMode
+                        ? CollorApp().backgroundItemColorDark
+                        : CollorApp().backgroundItemColorLight,
+                    colorNum: lightMode
+                        ? CollorApp().titleColorDark
+                        : CollorApp().titleColorLight,
                   ),
                   ItemWidget(
+                    colorBox: lightMode
+                        ? CollorApp().backgroundItemColorDark
+                        : CollorApp().backgroundItemColorLight,
+                    colorNum: lightMode
+                        ? CollorApp().titleColorDark
+                        : CollorApp().titleColorLight,
                     title: 'Age',
                     num: age,
                     onAdd: () => setState(() {
@@ -192,7 +258,7 @@ class _HomePageState extends State<HomePage> {
             Approutes().calcBmi,
             arguments: DataUser(
               gendre: isMale,
-              height: numSlider,
+              height: height,
               weight: weight,
               age: age,
             ),
@@ -220,11 +286,13 @@ class GendreWidget extends StatelessWidget {
     required this.image,
     required this.title,
     required this.color,
+    required this.colorImage,
   });
 
   String image;
   String title;
   Color color;
+  Color colorImage;
 
   @override
   Widget build(BuildContext context) {
@@ -232,16 +300,26 @@ class GendreWidget extends StatelessWidget {
       margin: EdgeInsets.all(5),
       padding: EdgeInsets.symmetric(horizontal: 30),
       decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.1),
+            blurRadius: 10,
+            offset: Offset(0, 5),
+          ),
+        ],
         borderRadius: BorderRadius.circular(20),
         color: color,
       ),
       child: Column(
         children: [
           SizedBox(height: 25),
-          Image.asset(image),
+          Image.asset(image, color: colorImage),
           SizedBox(height: 19),
 
-          Text(title, style: StyleText().subtitleStyle),
+          Text(
+            title,
+            style: StyleText().subtitleStyle.copyWith(color: colorImage),
+          ),
           SizedBox(height: 17),
         ],
       ),
@@ -255,11 +333,15 @@ class ItemWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.num,
+    required this.colorBox,
+    required this.colorNum,
     required this.onAdd,
     required this.onRemove,
   });
   final String title;
   final int num;
+  Color colorBox;
+  Color colorNum;
   void Function() onAdd;
   void Function() onRemove;
   @override
@@ -268,16 +350,37 @@ class ItemWidget extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.all(5),
         decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.1),
+              blurRadius: 10,
+              offset: Offset(0, 5),
+            ),
+          ],
           borderRadius: BorderRadius.circular(20),
-          color: Color(0xff24263B),
+          color: colorBox,
         ),
         child: Column(
           children: [
             SizedBox(height: 15),
-            Text(title, style: StyleText().subtitleStyle),
+            Text(
+              title,
+              style: TextStyle(
+                color: CollorApp().hintColorDark,
+                fontSize: 20,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
             SizedBox(height: 5),
 
-            Text(num.toString(), style: StyleText().numStyle),
+            Text(
+              num.toString(),
+              style: TextStyle(
+                color: colorNum,
+                fontSize: 40,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             SizedBox(height: 20),
 
             Row(
@@ -351,8 +454,9 @@ class DataUser {
     if (bmi < 25) return const Color(0xff21BF73); // أخضر - طبيعي
     if (bmi < 30) return const Color(0xffFFC107); // أصفر - وزن زيادة
     if (bmi < 35) return const Color(0xffFF9800); // برتقالي - سمنة درجة أولى
-    if (bmi < 40)
+    if (bmi < 40) {
       return const Color(0xffF4511E); // برتقالي غامق - سمنة درجة تانية
+    }
     return const Color(0xffD32F2F); // أحمر - سمنة مفرطة
   }
 

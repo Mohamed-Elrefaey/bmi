@@ -10,7 +10,7 @@ class CalculateBMI extends StatelessWidget {
     final user = ModalRoute.of(context)!.settings.arguments as DataUser;
 
     return Scaffold(
-      backgroundColor: CollorApp().backgroundColor,
+      backgroundColor: CollorApp().backgroundColorDark,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
@@ -21,7 +21,7 @@ class CalculateBMI extends StatelessWidget {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 25),
-                color: CollorApp().selectColor,
+                color: CollorApp().selectColorDark,
                 child: Text(
                   "BMI Calculator",
                   textAlign: TextAlign.center,
@@ -57,7 +57,7 @@ class CalculateBMI extends StatelessWidget {
                   width: double.infinity,
 
                   decoration: BoxDecoration(
-                    color: CollorApp().unsSlectColor,
+                    color: CollorApp().unsSlectColorDark,
                     borderRadius: BorderRadius.circular(15),
                   ),
                   child: Column(
